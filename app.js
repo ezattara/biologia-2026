@@ -77,6 +77,7 @@ async function refreshUserData() {
       ]);
       state.myProfile = profile;
       state.myInterests = interests;
+      checkProfileCompleteness(profile);
     } catch (err) {
       console.error(err);
       showToast("Error al cargar tus datos: " + err.message);
@@ -104,6 +105,54 @@ async function refreshUserData() {
       switchTab("curriculum");
     }
   }
+}
+
+// ============================================================================
+// PROFILE COMPLETENESS CHECK
+// ============================================================================
+function isProfileComplete(profile) {
+  if (!profile) return false;
+  return Boolean(
+    profile.full_name && profile.full_name.trim() &&
+    profile.department && profile.department.trim()
+  );
+}
+
+function checkProfileCompleteness(profile) {
+  if (!profile) return;
+  if (isProfileComplete(profile)) {
+    hideProfileBanner();
+    return;
+  }
+  let banner = document.getElementById("profile-incomplete-banner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "profile-incomplete-banner";
+    banner.className = "profile-incomplete-banner";
+    banner.innerHTML = `
+      <div class="pib-inner">
+        <span>⚠️ <strong>Completá tus datos antes de expresar tu interés.</strong> Se requiere al menos tu nombre completo y departamento.</span>
+        <button class="btn btn-xs btn-warning" id="btn-pib-go">Completar ahora</button>
+        <button class="btn btn-xs btn-ghost" id="btn-pib-dismiss" aria-label="Cerrar">✕</button>
+      </div>
+    `;
+    document.querySelector("main.app-main").prepend(banner);
+    document.getElementById("btn-pib-go").addEventListener("click", () => {
+      switchTab("my-interests");
+      banner.classList.add("hidden");
+      requestAnimationFrame(() => document.getElementById("prof-name")?.focus());
+    });
+    document.getElementById("btn-pib-dismiss").addEventListener("click", () => {
+      banner.classList.add("hidden");
+    });
+  } else {
+    banner.classList.remove("hidden");
+  }
+}
+
+function hideProfileBanner() {
+  const banner = document.getElementById("profile-incomplete-banner");
+  if (banner) banner.classList.add("hidden");
 }
 
 // ============================================================================
@@ -178,6 +227,7 @@ function bindEvents() {
       $("#profile-save-status").textContent = "✓ Guardado";
       setTimeout(() => ($("#profile-save-status").textContent = ""), 2500);
       showToast("Tus datos docentes fueron guardados.");
+      checkProfileCompleteness(updated);
       if (dataService.isCoordinator) {
         state.coordData = await dataService.getCoordinatorConsolidated();
       }
@@ -389,6 +439,14 @@ function renderCurriculum() {
   }
 }
 
+function getCoursePosition(course, track) {
+  const override = course.ubicacion_por_trayecto?.[track];
+  return {
+    anio: override ? override.anio : course.anio,
+    cuatrimestre: override ? override.cuatrimestre : course.cuatrimestre
+  };
+}
+
 function getCuatGroup(cuatStr) {
   const s = String(cuatStr);
   if (s === "Transversal") return "transversal";
@@ -410,17 +468,26 @@ function renderDiagram(courses, visibleIds) {
     ? getDirectUnlocks(selectedCourse.id, visibleIds)
     : new Set();
 
+  const withPos = courses.map((c) => ({
+    course: c,
+    pos: getCoursePosition(c, state.activeTrack)
+  }));
+
   const years = [1, 2, 3, 4, 5].filter((y) =>
-    courses.some((c) => c.anio === y)
+    withPos.some((item) => item.pos.anio === y)
   );
-  const hasTransversal = courses.some((c) => c.anio === 0);
+  const hasTransversal = withPos.some((item) => item.pos.anio === 0);
 
   let html = "";
 
   for (const anio of years) {
-    const yearCourses = courses.filter((c) => c.anio === anio);
-    const c1 = yearCourses.filter((c) => getCuatGroup(c.cuatrimestre) === "c1");
-    const c2 = yearCourses.filter((c) => getCuatGroup(c.cuatrimestre) === "c2");
+    const yearItems = withPos.filter((item) => item.pos.anio === anio);
+    const c1 = yearItems
+      .filter((item) => getCuatGroup(item.pos.cuatrimestre) === "c1")
+      .map((item) => item.course);
+    const c2 = yearItems
+      .filter((item) => getCuatGroup(item.pos.cuatrimestre) === "c2")
+      .map((item) => item.course);
 
     const c1Num = anio * 2 - 1;
     const c2Num = anio * 2;
@@ -445,7 +512,9 @@ function renderDiagram(courses, visibleIds) {
   }
 
   if (hasTransversal) {
-    const trans = courses.filter((c) => c.anio === 0);
+    const trans = withPos
+      .filter((item) => item.pos.anio === 0)
+      .map((item) => item.course);
     html += `
       <div class="year-row transversal-row">
         <div class="year-label">REQ.</div>
@@ -617,8 +686,21 @@ function renderTable(courses) {
   const tbody = $("#plan-table-body");
   const myInterestMap = new Map(state.myInterests.map((i) => [i.course_id, i]));
 
-  tbody.innerHTML = courses
+  const sorted = [...courses].sort((a, b) => {
+    const pa = getCoursePosition(a, state.activeTrack);
+    const pb = getCoursePosition(b, state.activeTrack);
+    const aa = pa.anio === 0 ? 99 : pa.anio;
+    const ab = pb.anio === 0 ? 99 : pb.anio;
+    if (aa !== ab) return aa - ab;
+    const ca = parseInt(pa.cuatrimestre, 10) || 99;
+    const cb = parseInt(pb.cuatrimestre, 10) || 99;
+    if (ca !== cb) return ca - cb;
+    return a.id - b.id;
+  });
+
+  tbody.innerHTML = sorted
     .map((c) => {
+      const pos = getCoursePosition(c, state.activeTrack);
       const interest = myInterestMap.get(c.id);
       const interestHtml = interest
         ? `${interest.wants_charge ? '<span class="badge badge-charge">A cargo</span> ' : ""}${
@@ -629,8 +711,8 @@ function renderTable(courses) {
       return `
         <tr>
           <td><strong>#${c.id}</strong></td>
-          <td>${c.anio === 0 ? "Req." : c.anio + "°"}</td>
-          <td>${escapeHtml(c.cuatrimestre)}</td>
+          <td>${pos.anio === 0 ? "Req." : pos.anio + "°"}</td>
+          <td>${escapeHtml(pos.cuatrimestre)}</td>
           <td><strong>${escapeHtml(c.nombre)}</strong></td>
           <td>${c.ip_total}</td>
           <td>${c.tae}</td>
@@ -664,9 +746,10 @@ function openCourseModal(courseId) {
     tec_biodiv: "Téc. Biodiversidad"
   };
 
+  const pos = getCoursePosition(c, state.activeTrack);
   $("#modal-course-badges").innerHTML = `
     <span class="course-id">#${c.id}</span>
-    <span class="badge badge-cre">${c.anio === 0 ? "Transversal" : `${c.anio}° Año · Cuat. ${c.cuatrimestre}`}</span>
+    <span class="badge badge-cre">${pos.anio === 0 ? "Transversal" : `${pos.anio}° Año · Cuat. ${pos.cuatrimestre}`}</span>
     <span class="badge" style="background:#f1f5f9;color:#334155;">${escapeHtml(c.regimen)}</span>
     ${c.trayectos.map((t) => `<span class="badge" style="background:#e2e8f0;color:#1e293b;">${trackLabels[t]}</span>`).join("")}
   `;
@@ -854,7 +937,9 @@ function renderMyInterests() {
     $("#prof-name").value = state.myProfile.full_name || "";
     $("#prof-email").value = state.myProfile.email || dataService.currentUser.email;
     $("#prof-dept").value = state.myProfile.department || "";
-    $("#prof-position").value = state.myProfile.current_position || "";
+    const posEl = $("#prof-position");
+    posEl.value = state.myProfile.current_position || "";
+    if (!posEl.value) posEl.value = "";
     $("#prof-current-courses").value = state.myProfile.current_courses || "";
     $("#prof-notes").value = state.myProfile.general_notes || "";
   }

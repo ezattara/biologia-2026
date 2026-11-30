@@ -27,7 +27,7 @@
         <div class="brand-badge">UNCo · CRUB</div>
         <div>
           <h1>Licenciatura en Ciencias Biológicas — Plan 2026</h1>
-          <p class="brand-sub">Visualizador Curricular Interactivo y Consulta Docente</p>
+          <p class="brand-sub">Visualizador Curricular Interactivo y Expresión de Interés Docente</p>
         </div>
       </div>
 
@@ -43,7 +43,7 @@
           Diagrama y Plan de Estudios
         </button>
         <button class="nav-tab" data-tab="my-interests">
-          Mi Consulta Docente
+          Mi Expresión de Interés
           <span id="my-interests-badge" class="badge badge-pill hidden">0</span>
         </button>
         <button id="tab-coordinator" class="nav-tab hidden" data-tab="coordinator">
@@ -139,10 +139,10 @@
       </div>
     </section>
 
-    <!-- ==================== SECCIÓN 2: MI CONSULTA DOCENTE ==================== -->
+    <!-- ==================== SECCIÓN 2: MI EXPRESIÓN DE INTERÉS ==================== -->
     <section id="view-my-interests" class="tab-view">
       <div id="my-interests-unauth" class="card empty-state hidden">
-        <h2>Iniciá sesión para registrar o editar tu postulación</h2>
+        <h2>Iniciá sesión para registrar o editar tu expresión de interés</h2>
         <p>
           Cada docente puede ver y editar únicamente sus propias respuestas. Sólo la coordinación de carrera y miembros de la comisión de implementación tienen acceso al consolidado general.
         </p>
@@ -181,8 +181,16 @@
               </select>
             </div>
             <div class="form-field">
-              <label for="prof-position">Cargo / Dedicación actual (opcional)</label>
-              <input type="text" id="prof-position" placeholder="Ej: Prof. Adjunto / JTP / Ayudante" />
+              <label for="prof-position">Cargo actual (opcional)</label>
+              <select id="prof-position">
+                <option value="">Seleccionar...</option>
+                <option value="AYP - Ayudante">AYP — Ayudante</option>
+                <option value="ASD - Asistente/Jefe de Trabajos Prácticos">ASD — Asistente / Jefe de Trabajos Prácticos</option>
+                <option value="PAD - Profesor Adjunto">PAD — Profesor Adjunto</option>
+                <option value="PAS - Profesor Asociado">PAS — Profesor Asociado</option>
+                <option value="PTR - Profesor Titular">PTR — Profesor Titular</option>
+                <option value="Otro / Sin Cargo Actual">Otro / Sin Cargo Actual</option>
+              </select>
             </div>
             <div class="form-field form-full">
               <label for="prof-current-courses">Asignatura(s) actual(es) en el Plan 1249/2013 (opcional)</label>

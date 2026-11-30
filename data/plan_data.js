@@ -28,7 +28,7 @@ export const PLAN_INFO = {
       id: "licenciatura",
       nombre: "Licenciada/o en Ciencias Biológicas",
       tipo: "Grado (5 años — 300 CRE / 3514 hs IP)",
-      descripcion: "34 espacios curriculares obligatorios (260 CRE), Inglés Técnico (2 CRE), Electivas (18 CRE) y Trabajo Final (20 CRE)."
+      descripcion: "34 espacios curriculares obligatorios (260 CRE), Inglés Técnico (2 CRE) y Trabajo Final (20 CRE)."
     },
     {
       id: "bachiller",
@@ -465,6 +465,9 @@ export const ASIGNATURAS = [
     aprobada_rendir: [1],
     cre_req: null,
     trayectos: ["licenciatura", "bachiller", "tec_biodiv"],
+    ubicacion_por_trayecto: {
+      tec_biodiv: { anio: 2, cuatrimestre: "3" }
+    },
     contenidos_minimos: "Origen y relaciones filogenéticas: aspectos particulares de la nomenclatura biológica, taxonomía y sistemática del linaje Fungi. Diversidad. Citología, anatomía, morfología y fisiología de las estructuras vegetativas y reproductivas. Reproducción y ciclos de vida. Relaciones simbióticas y adaptaciones ecológicas. Nichos, hábitats y distribución geográfica de los grupos más relevantes, con énfasis en representantes en la región Andino-Patagónica. Biotecnología, salud y epidemiología, industria alimenticia. Análisis biológicos forenses. Importancia socioeconómica, sanitaria y ecológica. Identificación de los organismos en la naturaleza y el laboratorio. Bioética y legislación. Herramientas de recolección y análisis de datos. Herramientas de estudio, tratamiento y preservación del material.",
     fundamentacion: "Brinda una formación integral sobre el origen evolutivo, diversidad, relaciones filogenéticas, morfología, fisiología, ciclos de vida y ecología de los hongos, con énfasis en la diversidad fúngica de Argentina y la región Andino-Patagónica.",
     objetivos: [
@@ -578,6 +581,9 @@ export const ASIGNATURAS = [
     aprobada_rendir: [4],
     cre_req: null,
     trayectos: ["licenciatura", "bachiller", "tec_biodiv"],
+    ubicacion_por_trayecto: {
+      tec_biodiv: { anio: 2, cuatrimestre: "4" }
+    },
     contenidos_minimos: "Sistemática, taxonomía y nomenclatura botánica. Origen, diversificación y relaciones filogenéticas de los principales linajes de plantas vasculares y briofitas. Estudio evolutivo de la diversidad biológica (actual y extinta) relacionando características históricas, morfológicas, fisiológicas, genéticas y ecológicas. Unidades biogeográficas y biomas con énfasis en la Argentina y la región Andino-Patagónica. Colecciones botánicas, bases de datos y documentación de la diversidad. Herramientas bioinformáticas aplicadas al estudio de la diversidad. Herramientas de recolección, técnicas de muestreo y monitoreo. Aplicaciones de la identificación y caracterización de material vegetal en análisis biológicos forenses. Bioética y legislación vinculadas al estudio, uso y conservación de la diversidad de plantas.",
     fundamentacion: "Aporta a la comprensión de los patrones y procesos que estructuran la diversidad vegetal desde una perspectiva evolutiva, sistemática y biogeográfica, con énfasis en la flora de Argentina y la región Andino-Patagónica.",
     objetivos: [
@@ -692,6 +698,9 @@ export const ASIGNATURAS = [
     aprobada_rendir: [14],
     cre_req: null,
     trayectos: ["licenciatura", "tec_biodiv"],
+    ubicacion_por_trayecto: {
+      tec_biodiv: { anio: 3, cuatrimestre: "5" }
+    },
     contenidos_minimos: "Origen de la vida. Dominios de la vida: Bacteria, Archaea y Eukarya. Características generales de microorganismos: Bacteria y Archaea. Virus. Diversidad, taxonomía y filogenia microbiana. Modelo celular procariota: morfología y citología. Metabolismo celular energético: respiración aeróbica y anaeróbica, fermentaciones, fotosíntesis oxigénica y anoxigénica, quimiolitotrofía. Origen evolutivo de las rutas metabólicas. Organización del genoma procariota: cromosoma circular, plásmidos y elementos genéticos móviles. Ciclo de vida y reproducción: fisión binaria, transformación, conjugación y transducción. Teoría cinética del crecimiento microbiano. Medios de cultivo (definidos y complejos), condiciones de incubación, aislamiento y purificación. Esterilización y desinfección (agentes físicos y químicos). Microscopía óptica y electrónica; tinciones simples y diferenciales. Bioinformática: análisis de datos para identificación, filogenética y metagenómica. Ecología Microbiana: interacciones procariota-procariota y procariota-eucariota, simbiosis (mutualismo, comensalismo), competencia y antagonismo. Biofilms. Rol en los ciclos biogeoquímicos de nutrientes. Salud y epidemiología: importancia socioeconómica y sanitaria de los procariotas. Microorganismos en ambientes regionales (suelos volcánicos, lagos oligotróficos, glaciares).",
     fundamentacion: "Aborda el estudio integral de bacterias y arqueas (organización estructural, funcional, genética, metabólica, evolutiva y diversidad), incorporando técnicas de aislamiento, cultivo, metagenómica y ecología microbiana en ambientes regionales.",
     objetivos: [
@@ -833,6 +842,9 @@ export const ASIGNATURAS = [
     aprobada_rendir: [23],
     cre_req: null,
     trayectos: ["licenciatura", "tec_biodiv"],
+    ubicacion_por_trayecto: {
+      tec_biodiv: { anio: 3, cuatrimestre: "6" }
+    },
     contenidos_minimos: "Concepto de protista. Diversidad, origen y relaciones filogenéticas de linajes eucariotas unicelulares actuales. Ciclos de vida. Sistemática: características morfológicas, genéticas, metabólicas y de reproducción de los grupos principales. Morfología y citología: estructura y composición del córtex, citoesqueleto, endoplasma y exoplasma, mecanismos de locomoción, modalidades de nutrición, crecimiento. Modos de vida: fotoautótrofos, heterótrofos, mixótrofos y parásitos. Hábitat: nichos, adaptaciones, ecología y relaciones simbióticas. Ciclos biológicos. Ecotoxicología. Importancia sanitaria y socioeconómica. Salud y epidemiología. Análisis biológicos forenses. Técnicas de estudio y monitoreo: cultivo, microscopía avanzada, herramientas de recolección y análisis de datos, aproximaciones ambientales (ADN ambiental, metagenómica) y biotecnología.",
     fundamentacion: "Aborda la diversidad de linajes eucarióticos tradicionalmente considerados protistas, con énfasis en Argentina y la región Andino-Patagónica, eucariogénesis, multicelularidad, rol ecológico y aplicaciones ambientales, forenses y biotecnológicas.",
     objetivos: [
@@ -989,9 +1001,9 @@ export const ASIGNATURAS = [
   {
     id: 34,
     anio: 5,
-    cuatrimestre: "9-10",
-    nombre: "Biotecnología / Electivas",
-    regimen: "Cuatrimestral (Biotecnología) + 18 CRE Electivas",
+    cuatrimestre: "10",
+    nombre: "Biotecnología",
+    regimen: "Cuatrimestral",
     ip_total: 80,
     ip_teoricas: 40,
     ip_practicas: 40,
@@ -1002,9 +1014,9 @@ export const ASIGNATURAS = [
     aprobada_cursar: [23],
     regularizada_cursar: [28],
     aprobada_rendir: [28],
-    cre_req: 180,
+    cre_req: null,
     trayectos: ["licenciatura"],
-    contenidos_minimos: "Técnicas de Biología Molecular aplicada a los microorganismos. Sistemas celulares procariotas y eucariotas. Microalgas. Levaduras. Plásmidos. Virus. Recombinación en bacterias y virus. Genética molecular: tecnologías para alterar la información genética; ADN recombinante. Ingeniería genética. Aplicaciones biotecnológicas de la biología molecular y celular basada en microorganismos. Mejoramiento genético animal y vegetal. Bioinformática y principios de ciencias 'ómicas' aplicados al desarrollo biotecnológico. Salud y Epidemiología: introducción a la microbiología clínica, importancia socioeconómica y sanitaria. Análisis microbiológicos forenses. Bioética y legislación de la biotecnología y bioingeniería. Higiene y seguridad en el ambiente y en el trabajo biológico: cultivo y control de microorganismos por medio de agentes físicos y químicos. (Nota: el plan además reserva 18 CRE —240 hs IP— para espacios electivos a partir de 180 CRE).",
+    contenidos_minimos: "Técnicas de Biología Molecular aplicada a los microorganismos. Sistemas celulares procariotas y eucariotas. Microalgas. Levaduras. Plásmidos. Virus. Recombinación en bacterias y virus. Genética molecular: tecnologías para alterar la información genética; ADN recombinante. Ingeniería genética. Aplicaciones biotecnológicas de la biología molecular y celular basada en microorganismos. Mejoramiento genético animal y vegetal. Bioinformática y principios de ciencias 'ómicas' aplicados al desarrollo biotecnológico. Salud y Epidemiología: introducción a la microbiología clínica, importancia socioeconómica y sanitaria. Análisis microbiológicos forenses. Bioética y legislación de la biotecnología y bioingeniería. Higiene y seguridad en el ambiente y en el trabajo biológico: cultivo y control de microorganismos por medio de agentes físicos y químicos.",
     fundamentacion: "Brinda formación avanzada orientada a la integración de saberes teóricos, metodológicos y aplicados vinculados al uso de herramientas biotecnológicas en ámbitos productivos, ambientales, sanitarios y forenses, con énfasis en el potencial biotecnológico de la Patagonia.",
     objetivos: [
       "Aplicar herramientas biotecnológicas a distintos sistemas biológicos con énfasis en recursos locales.",
@@ -1012,7 +1024,7 @@ export const ASIGNATURAS = [
       "Realizar un trabajo seguro en entornos de laboratorio para el manejo de microorganismos.",
       "Reflexionar sobre aspectos éticos, legales y sociales del desarrollo biotecnológico."
     ],
-    articulacion: "Retoma Biología y Diversidad de Procariotas y de Protistas e integra saberes macroscópicos para el desarrollo tecnológico. (Las electivas requieren 180 CRE aprobados).",
+    articulacion: "Retoma Biología y Diversidad de Procariotas y de Protistas e integra saberes macroscópicos para el desarrollo tecnológico.",
     equivalencia: "Microbiología (Plan 1249/2013): Rinde coloquio salvo que incorpore mejoramiento genético, microalgas, legislación y bioingeniería."
   },
   {
@@ -1173,6 +1185,9 @@ export const ASIGNATURAS = [
     aprobada_rendir: [],
     cre_req: 120,
     trayectos: ["tec_biodiv"],
+    ubicacion_por_trayecto: {
+      tec_biodiv: { anio: 3, cuatrimestre: "5" }
+    },
     contenidos_minimos: "Asistencia en el trabajo de campo, relevamiento de biodiversidad y de laboratorios biológicos. Recolección, preparación, acondicionamiento, mantenimiento y trazabilidad de muestras biológicas. Aplicación de protocolos técnicos y de buenas prácticas de trabajo de campo y laboratorio. Manejo básico de Sistemas de Información Geográfica (SIG), y de bases de datos de diversidad biológica. Manejo de instrumental de campo y laboratorio.",
     fundamentacion: "Completan la formación de Técnica/o Universitaria/o en Biodiversidad consolidando habilidades de campo y laboratorio para el relevamiento, monitoreo, curaduría de muestras y bases de datos en instituciones receptoras.",
     objetivos: [
