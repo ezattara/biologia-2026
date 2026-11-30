@@ -281,10 +281,10 @@ export class DataService {
     }
   }
 
-  async saveCourseInterest({ course_id, wants_participant, wants_charge, comment }) {
+  async saveCourseInterest({ course_id, wants_participant, wants_charge, wants_curriculum_2027, comment }) {
     if (!this.currentUser) throw new Error("No autenticado");
 
-    if (!wants_participant && !wants_charge) {
+    if (!wants_participant && !wants_charge && !wants_curriculum_2027) {
       return this.deleteCourseInterest(course_id);
     }
 
@@ -293,6 +293,7 @@ export class DataService {
       course_id: Number(course_id),
       wants_participant: Boolean(wants_participant),
       wants_charge: Boolean(wants_charge),
+      wants_curriculum_2027: Boolean(wants_curriculum_2027),
       comment: (comment || "").trim(),
       updated_at: new Date().toISOString()
     };

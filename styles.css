@@ -340,6 +340,12 @@ body {
   border: 1px solid #7dd3fc;
 }
 
+.badge-curr2027 {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+
 .badge-missing {
   background: var(--danger-light);
   color: #991b1b;

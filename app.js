@@ -574,6 +574,7 @@ function renderCourseCard(c, myInterestMap, selectedCourse, directPrereqs, direc
           ? `<div class="my-interest-flag">
               ${interest.wants_charge ? '<span class="badge badge-charge">A cargo</span>' : ""}
               ${interest.wants_participant ? '<span class="badge badge-part">Participante</span>' : ""}
+              ${interest.wants_curriculum_2027 ? '<span class="badge badge-curr2027">Elab. 2027</span>' : ""}
             </div>`
           : ""
       }
@@ -704,8 +705,8 @@ function renderTable(courses) {
       const interest = myInterestMap.get(c.id);
       const interestHtml = interest
         ? `${interest.wants_charge ? '<span class="badge badge-charge">A cargo</span> ' : ""}${
-            interest.wants_participant ? '<span class="badge badge-part">Participante</span>' : ""
-          }`
+            interest.wants_participant ? '<span class="badge badge-part">Participante</span> ' : ""
+          }${interest.wants_curriculum_2027 ? '<span class="badge badge-curr2027">Elab. 2027</span>' : ""}`
         : '<span class="muted">—</span>';
 
       return `
@@ -832,11 +833,15 @@ function renderModalInterestBox(course) {
       <div class="role-checkboxes">
         <label class="checkbox-label">
           <input type="checkbox" id="chk-participant" ${existing?.wants_participant ? "checked" : ""} />
-          <span>Participante del equipo de cátedra</span>
+          <span>Me interesa ser parte del equipo de cátedra</span>
         </label>
         <label class="checkbox-label">
           <input type="checkbox" id="chk-charge" ${existing?.wants_charge ? "checked" : ""} />
-          <span>Docente a cargo de la asignatura</span>
+          <span>Me interesa estar a cargo de la asignatura</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="chk-curr2027" ${existing?.wants_curriculum_2027 ? "checked" : ""} />
+          <span>Me interesa participar en la elaboración curricular durante 2027</span>
         </label>
       </div>
       <div class="form-field">
@@ -854,10 +859,11 @@ function renderModalInterestBox(course) {
     e.preventDefault();
     const wants_participant = $("#chk-participant").checked;
     const wants_charge = $("#chk-charge").checked;
+    const wants_curriculum_2027 = $("#chk-curr2027").checked;
     const comment = $("#interest-comment").value;
 
-    if (!wants_participant && !wants_charge && !existing) {
-      showToast("Seleccioná al menos un rol (Participante o Docente a cargo).");
+    if (!wants_participant && !wants_charge && !wants_curriculum_2027 && !existing) {
+      showToast("Seleccioná al menos una opción de interés.");
       return;
     }
 
@@ -866,15 +872,16 @@ function renderModalInterestBox(course) {
         course_id: course.id,
         wants_participant,
         wants_charge,
+        wants_curriculum_2027,
         comment
       });
       await refreshUserData();
       renderAll();
       renderModalInterestBox(course);
       showToast(
-        wants_participant || wants_charge
-          ? "Postulación guardada correctamente."
-          : "Postulación eliminada."
+        wants_participant || wants_charge || wants_curriculum_2027
+          ? "Expresión de interés guardada correctamente."
+          : "Expresión de interés eliminada."
       );
     } catch (err) {
       showToast("Error al guardar: " + err.message);
@@ -963,8 +970,9 @@ function renderMyInterests() {
           <div class="interest-item-main">
             <h3>#${c.id} — ${escapeHtml(c.nombre)}</h3>
             <div class="interest-item-roles">
-              ${item.wants_charge ? '<span class="badge badge-charge">Docente a cargo</span>' : ""}
-              ${item.wants_participant ? '<span class="badge badge-part">Participante equipo de cátedra</span>' : ""}
+              ${item.wants_charge ? '<span class="badge badge-charge">A cargo</span>' : ""}
+              ${item.wants_participant ? '<span class="badge badge-part">Equipo de cátedra</span>' : ""}
+              ${item.wants_curriculum_2027 ? '<span class="badge badge-curr2027">Elab. curricular 2027</span>' : ""}
               <span class="badge badge-cre">${c.anio === 0 ? "Transversal" : `${c.anio}° Año · Cuat. ${c.cuatrimestre}`}</span>
             </div>
             ${item.comment ? `<p class="interest-item-comment">"${escapeHtml(item.comment)}"</p>` : ""}
@@ -1061,18 +1069,20 @@ function renderCoordinator() {
         const cInterests = interests.filter((i) => i.course_id === c.id);
         const chargeCount = cInterests.filter((i) => i.wants_charge).length;
         const partCount = cInterests.filter((i) => i.wants_participant).length;
+        const curr2027Count = cInterests.filter((i) => i.wants_curriculum_2027).length;
 
         return `
           <div class="coord-course-card">
             <div class="coord-course-header">
               <h3>#${c.id} — ${escapeHtml(c.nombre)} <span class="muted" style="font-weight:400;">(${c.anio === 0 ? "Transversal" : `${c.anio}° Año · Cuat. ${c.cuatrimestre}`} · ${c.cre} CRE)</span></h3>
-              <div style="display:flex;gap:0.4rem;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
                 ${
                   chargeCount > 0
                     ? `<span class="badge badge-charge">${chargeCount} a cargo</span>`
                     : `<span class="badge badge-missing">Sin docente a cargo</span>`
                 }
                 <span class="badge badge-part">${partCount} participante(s)</span>
+                ${curr2027Count > 0 ? `<span class="badge badge-curr2027">${curr2027Count} elab. 2027</span>` : ""}
               </div>
             </div>
             ${
@@ -1098,7 +1108,8 @@ function renderCoordinator() {
                             <td>${escapeHtml(p.department || "—")}${p.current_position ? `<br/><span class="muted">${escapeHtml(p.current_position)}</span>` : ""}</td>
                             <td>
                               ${i.wants_charge ? '<span class="badge badge-charge">A cargo</span> ' : ""}
-                              ${i.wants_participant ? '<span class="badge badge-part">Participante</span>' : ""}
+                              ${i.wants_participant ? '<span class="badge badge-part">Participante</span> ' : ""}
+                              ${i.wants_curriculum_2027 ? '<span class="badge badge-curr2027">Elab. 2027</span>' : ""}
                             </td>
                             <td>${escapeHtml(i.comment || "—")}</td>
                           </tr>
@@ -1152,7 +1163,8 @@ function renderCoordinator() {
                                 <td><strong>#${i.course_id}</strong> — ${escapeHtml(c?.nombre || "")}</td>
                                 <td>
                                   ${i.wants_charge ? '<span class="badge badge-charge">A cargo</span> ' : ""}
-                                  ${i.wants_participant ? '<span class="badge badge-part">Participante</span>' : ""}
+                                  ${i.wants_participant ? '<span class="badge badge-part">Participante</span> ' : ""}
+                                  ${i.wants_curriculum_2027 ? '<span class="badge badge-curr2027">Elab. 2027</span>' : ""}
                                 </td>
                                 <td>${escapeHtml(i.comment || "—")}</td>
                               </tr>
@@ -1185,6 +1197,7 @@ function exportConsolidated(sep) {
     "Cargo_Actual",
     "Docente_a_Cargo",
     "Participante_Catedra",
+    "Elaboracion_Curricular_2027",
     "Comentario_Asignatura",
     "Observaciones_Generales"
   ];
@@ -1213,6 +1226,7 @@ function exportConsolidated(sep) {
         p.current_position,
         i.wants_charge ? "SI" : "NO",
         i.wants_participant ? "SI" : "NO",
+        i.wants_curriculum_2027 ? "SI" : "NO",
         i.comment,
         p.general_notes
       ]

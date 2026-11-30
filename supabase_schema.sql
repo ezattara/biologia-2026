@@ -35,10 +35,11 @@ create table if not exists public.course_interests (
   course_id integer not null check (course_id between 1 and 41),
   wants_participant boolean not null default false,
   wants_charge boolean not null default false,
+  wants_curriculum_2027 boolean not null default false,
   comment text default '',
   updated_at timestamptz default now(),
   constraint unique_user_course unique (user_id, course_id),
-  constraint at_least_one_role check (wants_participant or wants_charge)
+  constraint at_least_one_role check (wants_participant or wants_charge or wants_curriculum_2027)
 );
 
 -- Índices para consultas rápidas
